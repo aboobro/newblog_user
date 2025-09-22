@@ -1,0 +1,9 @@
+{% extends 'base.html'%}
+
+{% block title %}Chiqdingiz{% endblock title %}
+
+{% block content %}
+    <h2>dasturdan chiqdingiz</h2>
+    <a href="{% url 'login' %}">Qayta kirish</a>
+    <a href="{% url 'signup' %}">Ro'yxatdan o'tish</a>
+{% endblock content %}

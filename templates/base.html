@@ -1,0 +1,106 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/fon.css' %}">
+
+<!--kirishdagi xabar-->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+{% block extrahead %}
+    <script>window.CKEDITOR_BASEPATH = '/static/ckeditor/ckeditor/';</script>
+    {{ block.super }}
+{% endblock %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>{% block title %}blog sayt{% endblock %}</title>
+      <style>
+    .navbar {
+      background-color: rgb(118, 43, 204) !important; /* binafsha */
+    }
+  </style>
+    {% if debug %}
+        <script src="{% static 'django_browser_reload/reload.js' %}"></script>
+    {% endif %}
+</head>
+<body>
+
+    <!--<div class="container">-->
+        <nav class="navbar navbar-dark bg-dark sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <img src="" alt="Logo" width="0" height="24" class="d-inline-block align-text-top">
+                    Felmora
+                </a>
+
+
+                <!--home ikonkasi-->
+                <a class="navbar-brand" href="{% url 'home'%}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-house-door-fill" viewBox="0 0 16 16">
+                        <path d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5"/>
+                    </svg>
+                </a>
+                    <!-- Menyu elementlari (chapda qoladi) -->
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"></a>
+                    </li>
+                </ul>
+
+                <!--plus ikonlasi-->
+                {% if user.is_superuser %}
+                        <a class="navbar-brand" href="{% url 'article_new' %}" style="margin-left: 5;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                        </svg>
+                        </a>
+                    <ul class="navbar-nav me-start">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#"></a>
+                        </li>
+                    </ul>
+                {% endif %}
+
+
+                <!-- Kirish va Ro'yxatdan o'tish tugmalari -->
+                {% if not user.is_authenticated %}
+                    <div class="d-flex ms-position-absolute end-5">
+                        <a href="{% url 'login' %}" class="btn btn-outline-info me-2">kirish</a>
+                        <a href="{% url 'signup' %}" class="btn btn-success">Ro'yxatdan o'tish</a>
+                    </div>
+
+                {% else %}
+                    <div class="dropstart">
+                        <button class="btn btn-outline-info dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+                                fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-dark bootstrap-menu-start">
+                            <form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item">Chiqish</button>
+                            </form>
+                            <li><a class="dropdown-item" href="{% url 'password_change' %}">Parolni o'zgartirish</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="https://t.me/froger_ae">support</a></li>
+                            <li><a class="dropdown-item" href="https://t.me/froger_edit">kanal</a></li>
+                            <li><a class="dropdown-item" href="https://instagram.com/aboo_.editz">instagram</a></li>
+                        </ul>
+                    </div>
+                {% endif %}
+            </div>
+        </nav>
+
+        <main class="container mt-4">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!--</div>-->
+</body>
+</html>

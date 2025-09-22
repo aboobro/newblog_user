@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}saytga kirish{% endblock title %}
+
+{% block content %}
+    <h2 class="text-white">Saytga Kirish</h2>
+    <form method="post">{% csrf_token %}
+        {{ form|crispy }}
+            <button type="submit" class="btn btn-primary ms-2">kirish</button>
+            <a href="{% url 'password_reset' %}" class="btn btn-danger " role="button">Parolni unutdingizmi?</a>
+    </form>
+{% endblock content %}

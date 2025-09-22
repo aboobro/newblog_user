@@ -1,0 +1,10 @@
+body {
+    background-image: url("/static/images/oboi1.jpg"); /* rasm joylashuvi */
+    background-size: cover;       /* butun ekranni to‘ldiradi */
+    background-repeat: no-repeat; /* rasm takrorlanmaydi */
+    background-position: center;  /* rasmni o‘rtaga qo‘yadi */
+}
+
+.navbar {
+  background-color: purple !important; /* binafsha */
+}
