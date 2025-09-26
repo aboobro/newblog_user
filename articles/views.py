@@ -21,7 +21,7 @@ def LikeView(request, pk):
         post.likes.add(request.user)
 
     else:
-        post.likes.all(request.iser)
+        post.likes.remove(request.user)
 
     return redirect(request.META.get("HTTP_REFERER","article_list"))
     

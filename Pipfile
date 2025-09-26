@@ -7,12 +7,15 @@ name = "pypi"
 django = "*"
 django-crispy-forms = "*"
 crispy-bootstrap4 = "*"
-crispy-bootstrap5 = "*"
 pillow = "*"
-django-ckeditor = "*"
-django-browser-reload = "*"
+environs = "*"
+psycopg2-binary = "*"
+rispy = "*"
 crispy = "*"
+crispy-bootstrap5 = "*"
+django-ckeditor = "*"
 whitenoise = "*"
+django-browser-reload = "*"
 
 [dev-packages]
 

@@ -9,7 +9,7 @@ class Article(models.Model):
     title = models.CharField(max_length=150)
     summary = models.CharField(max_length=150, blank=True)
     body = RichTextField()
-    photo = models.ImageField(upload_to="images/" , blank=True)
+    photo = models.ImageField(upload_to="images/" , blank=True , null=True)
     date = models.DateTimeField(auto_now_add=True)
     likes = models.ManyToManyField(get_user_model(), related_name="post_likes", blank=True)
     author = models.ForeignKey(
